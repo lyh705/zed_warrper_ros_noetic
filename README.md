@@ -1,29 +1,29 @@
 <h1 align="center">
    <img src="./images/Picto+STEREOLABS_Black.jpg" alt="Stereolabs" title="Stereolabs" /><br \>
-   ROS Noetic Ninjemis Integration
+   ROS Noetic Ninjemis 集成
 </h1>
 
-This package lets you use the ZED stereo camera with ROS. It outputs the camera's left and right images, depth map, point cloud, and pose information and supports the use of multiple ZED cameras.
+本软件包允许你在 ROS 中使用 ZED 立体相机。它可以输出相机的左右图像、深度图、点云和位姿信息，并支持同时使用多个 ZED 相机。
 
-[More information](https://www.stereolabs.com/documentation/guides/using-zed-with-ros/introduction.html)
+[更多信息](https://www.stereolabs.com/documentation/guides/using-zed-with-ros/introduction.html)
 
-**Note:** The `zed_interfaces` package has been removed from this repository and moved to its own [`zed-ros-interfaces` repository](https://github.com/stereolabs/zed-ros-interfaces) to allow better integration of the ZED Wrapper on remote ground stations that do not require the full package to be installed. To update your repository please follow the [new update instructions](https://github.com/stereolabs/zed-ros-wrapper#update-the-repository). For more information please read issue [#750](https://github.com/stereolabs/zed-ros-wrapper/issues/750).
+**注意：** `zed_interfaces` 包已从本仓库中移除，并迁移至独立的 [`zed-ros-interfaces` 仓库](https://github.com/stereolabs/zed-ros-interfaces)，以便在不需要安装完整包的远程地面站上更好地集成 ZED Wrapper。请按照[新的更新说明](https://github.com/stereolabs/zed-ros-wrapper#update-the-repository)更新你的仓库。更多信息请参阅 issue [#750](https://github.com/stereolabs/zed-ros-wrapper/issues/750)。
 
-## Getting started
+## 快速开始
 
-- First, download the latest version of the ZED SDK on [stereolabs.com](https://www.stereolabs.com/developers/)
-- [Install](#build-the-program) the ZED ROS wrapper
-- For more information, check out our [ROS documentation](https://www.stereolabs.com/documentation/guides/using-zed-with-ros/introduction.html). If you want to customize the wrapper, check the [ZED API documentation](https://www.stereolabs.com/developers/documentation/API/)
+- 首先，在 [stereolabs.com](https://www.stereolabs.com/developers/) 下载最新版本的 ZED SDK
+- [安装](#构建仓库) ZED ROS Wrapper
+- 更多信息请查看我们的 [ROS 文档](https://www.stereolabs.com/documentation/guides/using-zed-with-ros/introduction.html)。如果你想自定义 Wrapper，请查看 [ZED API 文档](https://www.stereolabs.com/developers/documentation/API/)
 
-### Prerequisites
+### 前置条件
 
 - Ubuntu 20.04
-- [ZED SDK **v4.1**](https://www.stereolabs.com/developers/) and its dependency [CUDA](https://developer.nvidia.com/cuda-downloads)
+- [ZED SDK **v4.1**](https://www.stereolabs.com/developers/) 及其依赖 [CUDA](https://developer.nvidia.com/cuda-downloads)
 - [ROS Noetic](http://wiki.ros.org/noetic/Installation/Ubuntu)
 
-### Build the repository
+### 构建仓库
 
-The zed_ros_wrapper is a catkin package. It depends on the following ROS packages:
+zed_ros_wrapper 是一个 catkin 包，依赖以下 ROS 包：
 
  - roscpp
 - image_transport
@@ -41,7 +41,7 @@ The zed_ros_wrapper is a catkin package. It depends on the following ROS package
 - dynamic_reconfigure
 - zed_interfaces
 
-Open a terminal, clone the repository, update the dependencies and build the packages:
+打开终端，克隆仓库，更新依赖并构建包：
 
     $ cd ~/catkin_ws/src
     $ git clone --recursive https://github.com/stereolabs/zed-ros-wrapper.git
@@ -50,105 +50,114 @@ Open a terminal, clone the repository, update the dependencies and build the pac
     $ catkin_make -DCMAKE_BUILD_TYPE=Release
     $ source ./devel/setup.bash
 
-#### Update the local repository
+#### 更新本地仓库
 
-To update the repository to the latest release you must use the following command to retrieve the latest commits of `zed-ros-wrapper` and of all the submodules:
+要将仓库更新到最新版本，必须使用以下命令来获取 `zed-ros-wrapper` 及所有子模块的最新提交：
 
-    $ git checkout master # if you are not on the main branch  
-    $ git pull --recurse-submodules # update recursively all the submodules
+    $ git checkout master # 如果你不在主分支上
+    $ git pull --recurse-submodules # 递归更新所有子模块
 
-Remember to always clean the cache of your catkin workspace before compiling with the `catkin_make` command to be sure that everything will work as expected:
+在使用 `catkin_make` 命令编译之前，请务必清除 catkin 工作空间的缓存，以确保一切正常运行：
 
     $ roscd
     $ cd ..
     $ rm -rf build devel
     $ catkin_make -DCMAKE_BUILD_TYPE=Release
 
-### Run the ZED wrapper
+### 运行 ZED Wrapper
 
-To launch the ZED node use
+启动 ZED 节点的命令如下：
 
-ZED camera:
+ZED 相机：
 
     $ roslaunch zed_wrapper zed.launch
    
-ZED Mini camera:
+ZED Mini 相机：
 
     $ roslaunch zed_wrapper zedm.launch
    
-ZED 2 camera:
+ZED 2 相机：
 
     $ roslaunch zed_wrapper zed2.launch
 
-ZED 2i camera:
+ZED 2i 相机：
 
     $ roslaunch zed_wrapper zed2i.launch
 
-ZED X camera:
+ZED X 相机：
 
-    $ roslaunch zed_wrapper zedx.launch  
+    $ roslaunch zed_wrapper zedx.launch
 
-ZED X Mini camera:
+ZED X Mini 相机：
 
-    $ roslaunch zed_wrapper zedxm.launch  
+    $ roslaunch zed_wrapper zedxm.launch
 
- To select the camera from its serial number:
- 
-     $ roslaunch zed_wrapper zed.launch serial_number:=1010 #replace 1010 with the actual SN
+ 要在 Rviz 中查看 ZED 输出，只需运行：
 
-### Rviz visualization
-Example launch files to start a pre-configured Rviz environment to visualize the data of ZED, ZED Mini, ZED 2, ZED X, and ZED X Mini cameras are provided in the [`zed-ros-examples` repository](https://github.com/stereolabs/zed-ros-examples/tree/master/zed_display_rviz)
-    
-### SVO recording
-[SVO recording](https://www.stereolabs.com/docs/video/#video-recording) can be started and stopped while the ZED node is running using the service `start_svo_recording` and the service `stop_svo_recording`.
-[More information](https://www.stereolabs.com/docs/ros/zed_node/#services)
+    $ roslaunch zed_display_rviz display_zed.launch
 
-### Object Detection
-The SDK v3.0 introduces the Object Detection and Tracking module. **The Object Detection module is available only with a ZED 2 camera**. 
+如果你使用的是 ZED Mini 相机，请运行：
 
-The Object Detection can be enabled *automatically* when the node start setting the parameter `object_detection/od_enabled` to `true` in the file `common.yaml`.
+    $ roslaunch zed_display_rviz display_zedm.launch
 
-The Object Detection can be enabled/disabled *manually* calling the service `enable_object_detection`.
+如果你使用的是 ZED 2 相机，请运行：
 
-### Body Tracking
-The Body Tracking module is not available for the ZED ROS Wrapper. Please consider migrating to the [ZED ROS2 Wrapper](https://github.com/stereolabs/zed-ros2-wrapper) if you need it.
+    $ roslaunch zed_display_rviz display_zed2.launch
 
-### Spatial Mapping
-The Spatial Mapping can be enabled automatically when the node start setting the parameter `mapping/mapping_enabled` to `true` in the file `common.yaml`.
-The Spatial Mapping can be enabled/disabled manually calling the services `start_3d_mapping` and `stop_3d_mapping`.
+如果你使用的是 ZED 2i 相机，请运行：
 
-### Geo Tracking (GNSS Fusion)
-The Geo tracking module is not available for the ZED ROS Wrapper. Please consider migrating to the [ZED ROS2 Wrapper](https://github.com/stereolabs/zed-ros2-wrapper) if you need it.
+    $ roslaunch zed_display_rviz display_zed2i.launch
 
-### Diagnostic
-The ZED node publishes diagnostic information that can be used by the robotic system using a [diagnostic_aggregator node](http://wiki.ros.org/diagnostic_aggregator).
+如果你使用的是 ZED X 相机，请运行：
 
-With the `rqt` plugin `Runtime monitor`, it is possible to retrieve all the diagnostic information, checking that the node 
-is working as expected.
+    $ roslaunch zed_display_rviz display_zedx.launch
 
-### 2D mode
-For robots moving on a planar surface it is possible to activate the "2D mode" (parameter `tracking/two_d_mode` in `common.yaml`). 
-The value of the coordinate Z for odometry and pose will have a fixed value (parameter `tracking/fixed_z_value` in `common.yaml`). 
-Roll and pitch and relative velocities will be fixed to zero.
+如果你使用的是 ZED X Mini 相机，请运行：
 
-## Examples and Tutorials
-Examples and tutorials are provided to better understand how to use the ZED wrapper and how to integrate it in the ROS framework.
-See the [`zed-ros-examples` repository](https://github.com/stereolabs/zed-ros-examples)
+    $ roslaunch zed_display_rviz display_zedxm.launch
 
-### Examples
-Alongside the wrapper itself and the Rviz display, a few examples are provided to interface the ZED with other ROS packages :
+### SVO 录制
 
-- [RTAB-Map](http://introlab.github.io/rtabmap/): See [zed_rtabmap_example](https://github.com/stereolabs/zed-ros-examples/tree/master/examples/zed_rtabmap_example/README.md)
-- ROS Nodelet, `depthimage_to_laserscan`: See [zed_nodelet_example](https://github.com/stereolabs/zed-ros-examples/tree/master/examples/zed_nodelet_example/README.md)
-- AR Track Alvar: See [zed_ar_track_alvar_example](https://github.com/stereolabs/zed-ros-examples/tree/master/examples/zed_ar_track_alvar_example/README.md)
+[SVO 录制](https://www.stereolabs.com/docs/video/recording/) 可以通过调用 `start_svo_recording` 和 `stop_svo_recording` 服务来启动/停止。
+`start_svo_recording` 服务需要一个 `zed_interfaces/set_svo_compression` 类型的参数：
 
-### Tutorials
+- `svo_filename`：录制 SVO 文件的完整路径
+- `compression_mode`：压缩模式（0 = RAW，1 = LOSSLESS，2 = LOSSY）
 
-A few tutorials are provided to understand how to use the ZED node in the ROS environment :
+### 空间建图
+可以通过在 `common.yaml` 文件中将参数 `mapping/mapping_enabled` 设置为 `true`，在节点启动时自动启用空间建图。
+也可以通过调用 `start_3d_mapping` 和 `stop_3d_mapping` 服务来手动启用/禁用空间建图。
 
- - [Image subscription tutorial](https://github.com/stereolabs/zed-ros-examples/tree/master/tutorials/zed_video_sub_tutorial/README.md)
- - [Depth subscription tutorial](https://github.com/stereolabs/zed-ros-examples/tree/master/tutorials/zed_depth_sub_tutorial/README.md)
- - [Tracking subscription tutorial](https://github.com/stereolabs/zed-ros-examples/tree/master/tutorials/zed_tracking_sub_tutorial/README.md) 
- - [Sensors data subscription tutorial](https://github.com/stereolabs/zed-ros-examples/blob/master/tutorials/zed_sensors_sub_tutorial/README.md) 
- - [Object detection subscription tutorial](https://github.com/stereolabs/zed-ros-examples/blob/master/tutorials/zed_obj_det_sub_tutorial/README.md) 
+### 地理追踪（GNSS 融合）
+ZED ROS Wrapper 不支持地理追踪模块。如果你需要此功能，请考虑迁移到 [ZED ROS2 Wrapper](https://github.com/stereolabs/zed-ros2-wrapper)。
 
+### 诊断信息
+ZED 节点会发布诊断信息，机器人系统可以通过 [diagnostic_aggregator 节点](http://wiki.ros.org/diagnostic_aggregator) 来使用这些信息。
+
+使用 `rqt` 插件 `Runtime monitor`，可以获取所有诊断信息，检查节点是否按预期工作。
+
+### 2D 模式
+对于在平面上移动的机器人，可以激活"2D 模式"（参数 `tracking/two_d_mode`，位于 `common.yaml` 中）。
+里程计和位姿的 Z 坐标值将固定为一个常量（参数 `tracking/fixed_z_value`，位于 `common.yaml` 中）。
+横滚角、俯仰角及相关速度将固定为零。
+
+## 示例与教程
+我们提供了示例和教程，帮助你更好地理解如何使用 ZED Wrapper 以及如何将其集成到 ROS 框架中。
+请参阅 [`zed-ros-examples` 仓库](https://github.com/stereolabs/zed-ros-examples)
+
+### 示例
+除了 Wrapper 本身和 Rviz 显示之外，还提供了一些示例来展示 ZED 与其他 ROS 包的接口：
+
+- [RTAB-Map](http://introlab.github.io/rtabmap/)：参见 [zed_rtabmap_example](https://github.com/stereolabs/zed-ros-examples/tree/master/examples/zed_rtabmap_example/README.md)
+- ROS Nodelet, `depthimage_to_laserscan`：参见 [zed_nodelet_example](https://github.com/stereolabs/zed-ros-examples/tree/master/examples/zed_nodelet_example/README.md)
+- AR Track Alvar：参见 [zed_ar_track_alvar_example](https://github.com/stereolabs/zed-ros-examples/tree/master/examples/zed_ar_track_alvar_example/README.md)
+
+### 教程
+
+以下教程帮助你了解如何在 ROS 环境中使用 ZED 节点：
+
+ - [图像订阅教程](https://github.com/stereolabs/zed-ros-examples/tree/master/tutorials/zed_video_sub_tutorial/README.md)
+ - [深度订阅教程](https://github.com/stereolabs/zed-ros-examples/tree/master/tutorials/zed_depth_sub_tutorial/README.md)
+ - [追踪订阅教程](https://github.com/stereolabs/zed-ros-examples/tree/master/tutorials/zed_tracking_sub_tutorial/README.md) 
+ - [传感器数据订阅教程](https://github.com/stereolabs/zed-ros-examples/blob/master/tutorials/zed_sensors_sub_tutorial/README.md) 
+ - [目标检测订阅教程](https://github.com/stereolabs/zed-ros-examples/blob/master/tutorials/zed_obj_det_sub_tutorial/README.md) 
